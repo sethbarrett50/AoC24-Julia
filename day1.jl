@@ -25,14 +25,14 @@ totalDist = distCalc(leftNums, rightNums)
 
 println("Day 1.0: $totalDist")
 
-function countScore(leftNums, rightNums)
+function countSim(leftNums, rightNums)
     simScore = 0
     for leftNum in leftNums
         simScore += leftNum * count(rightNums .== leftNum)
     end
     return simScore
 end
-simScore = countScore(leftNums, rightNums)
+simScore = countSim(leftNums, rightNums)
 
 
 println("Day 1.5: $simScore")
