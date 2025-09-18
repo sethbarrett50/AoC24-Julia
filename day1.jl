@@ -14,7 +14,7 @@ sort!(leftNums)
 sort!(rightNums)
 
 
-function distCalc(leftNums, rightNums)
+function distCalc(leftNums::Vector{Int}, rightNums::Vector{Int})::Int64
     dist = 0
     for (leftNum, rightNum) in zip(leftNums, rightNums)
         dist += abs(leftNum - rightNum)
@@ -25,7 +25,7 @@ totalDist = distCalc(leftNums, rightNums)
 
 println("Day 1.0: $totalDist")
 
-function countSim(leftNums, rightNums)
+function countSim(leftNums::Vector{Int}, rightNums::Vector{Int})::Int64
     simScore = 0
     for leftNum in leftNums
         simScore += leftNum * count(rightNums .== leftNum)
